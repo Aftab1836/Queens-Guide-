@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBSE Study Hub - Classes 1-10</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon sun-icon">☀️</span>
+        <span class="theme-icon moon-icon">🌙</span>
+    </button>
+
+    <!-- Teacher Mode Button -->
+    <button class="teacher-btn glass-button" id="teacherBtn" aria-label="Teacher Mode">
+        👩‍🏫
+    </button>
+
+    <!-- Header -->
+    <header class="header glass-effect">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="app-title">📚 CBSE Study Hub</h1>
+                <div class="header-controls">
+                    <div class="search-container glass-card">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search classes, subjects, or chapters...">
+                        <button id="searchBtn" class="search-btn glass-button">🔍</button>
+                    </div>
+                    <button id="adminToggle" class="admin-toggle glass-button">
+                        🔧 Admin Mode
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Breadcrumb Navigation -->
+            <nav class="breadcrumb glass-card" id="breadcrumb">
+                <span class="breadcrumb-item active">Home</span>
+            </nav>
+
+            <!-- Page Title -->
+            <div class="page-header">
+                <h2 class="page-title glass-text" id="pageTitle">Select Your Class</h2>
+                <p class="page-subtitle glass-text-secondary" id="pageSubtitle">Choose from Classes 1-10 to access notes, worksheets, and model answers</p>
+            </div>
+
+            <!-- Back Button -->
+            <button class="back-btn glass-button hidden" id="backBtn">← Back</button>
+
+            <!-- Content Area -->
+            <div class="content-grid" id="contentGrid">
+                <!-- Classes 1-10 will be populated here -->
+            </div>
+
+            <!-- Search Results -->
+            <div class="search-results hidden" id="searchResults">
+                <div class="glass-card">
+                    <h3 class="glass-text">Search Results</h3>
+                    <div id="searchResultsGrid"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Resource Modal -->
+    <div class="modal hidden" id="resourceModal">
+        <div class="modal-overlay glass-backdrop" id="modalOverlay"></div>
+        <div class="modal-content glass-modal">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="glass-text">Chapter Resources</h3>
+                <button class="modal-close glass-button-close" id="modalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalSubtitle" class="glass-text-secondary">Select the type of resource you want to access:</p>
+                <div class="resource-options">
+                    <a href="#" class="resource-link" id="modelAnswerLink" target="_blank">
+                        <div class="resource-card glass-card glass-hover">
+                            <div class="resource-icon">📋</div>
+                            <h4 class="glass-text">Model Answer</h4>
+                            <p class="glass-text-secondary" id="modelAnswerStatus">Available</p>
+                        </div>
+                    </a>
+                    <a href="#" class="resource-link" id="homeworkLink" target="_blank">
+                        <div class="resource-card glass-card glass-hover">
+                            <div class="resource-icon">📝</div>
+                            <h4 class="glass-text">Homework</h4>
+                            <p class="glass-text-secondary" id="homeworkStatus">Available</p>
+                        </div>
+                    </a>
+                    <a href="#" class="resource-link" id="worksheetLink" target="_blank">
+                        <div class="resource-card glass-card glass-hover">
+                            <div class="resource-icon">📄</div>
+                            <h4 class="glass-text">Worksheet</h4>
+                            <p class="glass-text-secondary" id="worksheetStatus">Available</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link Management Modal -->
+    <div class="modal hidden" id="linkModal">
+        <div class="modal-overlay glass-backdrop" id="linkModalOverlay"></div>
+        <div class="modal-content glass-modal">
+            <div class="modal-header">
+                <h3 class="glass-text">Edit Chapter Links</h3>
+                <button class="modal-close glass-button-close" id="linkModalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <p id="linkModalSubtitle" class="glass-text-secondary">Add or update Google Drive links for chapter resources:</p>
+                <div class="link-form">
+                    <div class="form-group">
+                        <label class="form-label glass-text">📋 Model Answer Link</label>
+                        <input type="url" id="modelAnswerInput" class="form-control" placeholder="Paste Google Drive link here...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label glass-text">📝 Homework Link</label>
+                        <input type="url" id="homeworkInput" class="form-control" placeholder="Paste Google Drive link here...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label glass-text">📄 Worksheet Link</label>
+                        <input type="url" id="worksheetInput" class="form-control" placeholder="Paste Google Drive link here...">
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn--secondary" id="linkCancel">Cancel</button>
+                        <button class="btn btn--primary" id="linkSave">Save Links</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Locked Chapter Modal -->
+    <div class="modal hidden" id="lockedModal">
+        <div class="modal-overlay glass-backdrop" id="lockedModalOverlay"></div>
+        <div class="modal-content glass-modal">
+            <div class="modal-header">
+                <h3 class="glass-text">Chapter Locked</h3>
+                <button class="modal-close glass-button-close" id="lockedModalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="locked-message">
+                    <div class="locked-icon">🔒</div>
+                    <h4 class="glass-text">This chapter is currently locked</h4>
+                    <p class="glass-text-secondary">Complete the previous chapters to unlock this content. Your teacher will mark chapters as complete when you finish them.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div class="modal hidden" id="passModal">
+        <div class="modal-overlay glass-backdrop" id="passModalOverlay"></div>
+        <div class="modal-content glass-modal">
+            <div class="modal-header">
+                <h3 class="glass-text">Teacher Access</h3>
+                <button class="modal-close glass-button-close" id="passModalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="pass-form">
+                    <div class="form-group">
+                        <label class="form-label glass-text">Enter Access Code</label>
+                        <input type="text" id="passInput" class="form-control" maxlength="5" placeholder="Enter code">
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn--secondary" id="passCancel">Cancel</button>
+                        <button class="btn btn--primary" id="passSubmit">Enter</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading hidden" id="loading">
+        <div class="glass-card loading-card">
+            <div class="spinner glass-spinner"></div>
+            <p class="glass-text">Loading...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer glass-effect">
+        <div class="container">
+            <p class="glass-text-secondary">&copy; 2025 CBSE Study Hub. All rights reserved. | Classes 1-10 Educational Resources</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
